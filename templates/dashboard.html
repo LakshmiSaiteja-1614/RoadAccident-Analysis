@@ -1,0 +1,277 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Road Accident Analysis Dashboard</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <h2>RoadSafe Analytics</h2>
+
+        <div>
+            <a href="/">Home</a>
+            <a href="/dashboard">Dashboard</a>
+        </div>
+    </nav>
+
+
+    <!-- Dashboard Header -->
+    <header class="dashboard-header">
+        <h1>Road Accident Analysis Dashboard</h1>
+
+        <p>
+            Analyze accident frequency, locations, causes,
+            weather conditions and severity.
+        </p>
+    </header>
+
+
+    <!-- Statistics Cards -->
+    <section class="stats">
+
+        <div class="stat-card">
+            <h3>Total Accidents</h3>
+            <h2>{{ "{:,}".format(total) }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Total Casualties</h3>
+            <h2>{{ "{:,}".format(casualties) }}</h2>
+        </div>
+
+        <div class="stat-card">
+            <h3>Cities Covered</h3>
+            <h2>{{ cities }}</h2>
+        </div>
+
+    </section>
+
+
+    <!-- Charts -->
+    <section class="charts">
+
+        <div class="chart-card">
+            <h3>Accidents by Severity</h3>
+            <canvas id="severityChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Monthly Accident Trends</h3>
+            <canvas id="monthlyChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Top 10 Accident Cities</h3>
+            <canvas id="cityChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Top Accident Causes</h3>
+            <canvas id="causeChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Accidents by Weather</h3>
+            <canvas id="weatherChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Accidents by Hour</h3>
+            <canvas id="hourChart"></canvas>
+        </div>
+
+    </section>
+
+
+    <!-- Chart JavaScript -->
+    <script>
+
+        // Severity data
+        const severityLabels =
+            {{ severity | map(attribute='accident_severity') | list | tojson }};
+
+        const severityValues =
+            {{ severity | map(attribute='total') | list | tojson }};
+
+
+        // Monthly data
+        const monthNumbers =
+            {{ monthly | map(attribute='month') | list | tojson }};
+
+        const monthValues =
+            {{ monthly | map(attribute='total') | list | tojson }};
+
+
+        // City data
+        const cityLabels =
+            {{ top_cities | map(attribute='city') | list | tojson }};
+
+        const cityValues =
+            {{ top_cities | map(attribute='total') | list | tojson }};
+
+
+        // Cause data
+        const causeLabels =
+            {{ causes | map(attribute='cause') | list | tojson }};
+
+        const causeValues =
+            {{ causes | map(attribute='total') | list | tojson }};
+
+
+        // Weather data
+        const weatherLabels =
+            {{ weather | map(attribute='weather') | list | tojson }};
+
+        const weatherValues =
+            {{ weather | map(attribute='total') | list | tojson }};
+
+
+        // Hourly data
+        const hourLabels =
+            {{ hourly | map(attribute='hour') | list | tojson }};
+
+        const hourValues =
+            {{ hourly | map(attribute='total') | list | tojson }};
+
+
+        // 1. Severity Doughnut Chart
+        new Chart(document.getElementById("severityChart"), {
+            type: "doughnut",
+
+            data: {
+                labels: severityLabels,
+
+                datasets: [{
+                    label: "Accidents",
+                    data: severityValues
+                }]
+            },
+
+            options: {
+                responsive: true,
+                maintainAspectRatio: true
+            }
+        });
+
+
+        // 2. Monthly Line Chart
+        const monthNames = [
+            "January", "February", "March",
+            "April", "May", "June",
+            "July", "August", "September",
+            "October", "November", "December"
+        ];
+
+        new Chart(document.getElementById("monthlyChart"), {
+            type: "line",
+
+            data: {
+                labels: monthNumbers.map(m => monthNames[m - 1]),
+
+                datasets: [{
+                    label: "Number of Accidents",
+                    data: monthValues,
+                    tension: 0.3,
+                    fill: false
+                }]
+            },
+
+            options: {
+                responsive: true
+            }
+        });
+
+
+        // 3. Top Cities Bar Chart
+        new Chart(document.getElementById("cityChart"), {
+            type: "bar",
+
+            data: {
+                labels: cityLabels,
+
+                datasets: [{
+                    label: "Number of Accidents",
+                    data: cityValues
+                }]
+            },
+
+            options: {
+                indexAxis: "y",
+                responsive: true
+            }
+        });
+
+
+        // 4. Accident Causes Bar Chart
+        new Chart(document.getElementById("causeChart"), {
+            type: "bar",
+
+            data: {
+                labels: causeLabels,
+
+                datasets: [{
+                    label: "Number of Accidents",
+                    data: causeValues
+                }]
+            },
+
+            options: {
+                indexAxis: "y",
+                responsive: true
+            }
+        });
+
+
+        // 5. Weather Pie Chart
+        new Chart(document.getElementById("weatherChart"), {
+            type: "pie",
+
+            data: {
+                labels: weatherLabels,
+
+                datasets: [{
+                    label: "Accidents by Weather",
+                    data: weatherValues
+                }]
+            },
+
+            options: {
+                responsive: true
+            }
+        });
+
+
+        // 6. Hourly Accident Bar Chart
+        new Chart(document.getElementById("hourChart"), {
+            type: "bar",
+
+            data: {
+                labels: hourLabels.map(h => h + ":00"),
+
+                datasets: [{
+                    label: "Number of Accidents",
+                    data: hourValues
+                }]
+            },
+
+            options: {
+                responsive: true
+            }
+        });
+
+    </script>
+
+</body>
+</html>
