@@ -1,14 +1,23 @@
 
+/* =================================
+   ROADSAFE ANALYTICS - MAIN STYLES
+================================= */
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 body {
-    font-family: Arial, sans-serif;
+    font-family: Arial, Helvetica, sans-serif;
     background: #f4f7fb;
     color: #222;
+    line-height: 1.6;
 }
 
 /* Navigation */
@@ -20,15 +29,29 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.15);
+}
+
+.navbar h1 {
+    font-size: 25px;
+    color: white;
 }
 
 .navbar a {
     color: white;
     text-decoration: none;
     margin-left: 20px;
+    font-size: 16px;
+    transition: color 0.3s ease;
 }
 
-/* Homepage */
+.navbar a:hover {
+    color: #fca311;
+}
+
+/* Homepage Hero Section */
 
 .hero {
     text-align: center;
@@ -38,25 +61,33 @@ body {
 }
 
 .hero h1 {
-    font-size: 42px;
+    font-size: 44px;
     margin-bottom: 20px;
+    line-height: 1.2;
 }
 
 .hero p {
     font-size: 18px;
-    max-width: 650px;
+    max-width: 700px;
     margin: 0 auto 30px;
-    line-height: 1.6;
+    line-height: 1.8;
+    color: #e8eef8;
 }
 
 .btn {
     display: inline-block;
     background: #fca311;
     color: #14213d;
-    padding: 14px 25px;
-    border-radius: 6px;
+    padding: 14px 28px;
+    border-radius: 7px;
     text-decoration: none;
     font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    background: #ffb52e;
+    transform: translateY(-3px);
 }
 
 /* Homepage Features */
@@ -64,64 +95,90 @@ body {
 .features {
     display: flex;
     justify-content: center;
+    align-items: stretch;
     gap: 25px;
-    padding: 60px 8%;
+    padding: 65px 8%;
     flex-wrap: wrap;
 }
 
 .feature-card {
     background: white;
-    padding: 30px;
+    padding: 32px 25px;
     width: 280px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px #00000015;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
     text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.12);
 }
 
 .feature-card h3 {
     margin-bottom: 15px;
     color: #14213d;
+    font-size: 21px;
+}
+
+.feature-card p {
+    color: #666;
+    font-size: 15px;
 }
 
 /* Dashboard Header */
 
 .dashboard-header {
     text-align: center;
-    padding: 45px 20px;
+    padding: 50px 20px 30px;
 }
 
 .dashboard-header h1 {
     color: #14213d;
+    font-size: 34px;
     margin-bottom: 12px;
 }
 
-/* Statistics */
+.dashboard-header p {
+    color: #666;
+    font-size: 17px;
+}
+
+/* Statistics Cards */
 
 .stats {
     display: flex;
     justify-content: center;
     gap: 25px;
-    padding: 20px;
+    padding: 25px 5%;
     flex-wrap: wrap;
 }
 
 .stat-card {
     background: white;
-    padding: 25px;
+    padding: 28px 20px;
     width: 260px;
-    border-radius: 10px;
+    border-radius: 12px;
     text-align: center;
-    box-shadow: 0 3px 12px #00000015;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
+    border-top: 4px solid #fca311;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
 }
 
 .stat-card h3 {
     color: #555;
     margin-bottom: 15px;
+    font-size: 17px;
 }
 
 .stat-card h2 {
     color: #f39c12;
-    font-size: 32px;
+    font-size: 34px;
 }
 
 /* Dashboard Charts */
@@ -130,21 +187,37 @@ body {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 25px;
-    padding: 30px 5%;
+    padding: 35px 5%;
 }
 
 .chart-card {
     background: white;
     padding: 25px;
-    border-radius: 10px;
-    box-shadow: 0 3px 12px #00000015;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.07);
     min-width: 0;
+    transition: box-shadow 0.3s ease;
+}
+
+.chart-card:hover {
+    box-shadow: 0 7px 20px rgba(0, 0, 0, 0.12);
 }
 
 .chart-card h3 {
     text-align: center;
-    margin-bottom: 20px;
+    margin-bottom: 22px;
     color: #14213d;
+    font-size: 19px;
+}
+
+.chart-card canvas {
+    max-width: 100%;
+}
+
+/* General Links */
+
+a {
+    transition: color 0.3s ease;
 }
 
 /* Footer */
@@ -153,23 +226,65 @@ footer {
     text-align: center;
     background: #14213d;
     color: white;
-    padding: 20px;
+    padding: 24px 15px;
+    margin-top: 30px;
+}
+
+footer p {
+    font-size: 14px;
+    color: #e0e6ef;
 }
 
 /* Responsive Design */
 
-@media (max-width: 700px) {
-
+@media (max-width: 900px) {
     .charts {
         grid-template-columns: 1fr;
     }
 
-    .hero h1 {
-        font-size: 30px;
+    .hero {
+        padding: 80px 20px;
+    }
+}
+
+@media (max-width: 700px) {
+    .navbar {
+        flex-direction: column;
+        text-align: center;
     }
 
-    .navbar {
-        flex-wrap: wrap;
-        gap: 15px;
+    .navbar a {
+        margin: 0 10px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .dashboard-header h1 {
+        font-size: 27px;
+    }
+
+    .features {
+        padding: 40px 15px;
+    }
+
+    .feature-card,
+    .stat-card {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    .charts {
+        padding: 20px 15px;
+        gap: 20px;
+    }
+
+    .chart-card {
+        padding: 18px;
     }
 }
